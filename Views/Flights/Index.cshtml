@@ -1,0 +1,120 @@
+
+@model List<PROJECTT.Models.Flight>
+
+@{
+    ViewData["Title"] = "Авиарейсы";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Авиарейсы SkyWay Airlines</h1>
+
+    <form method="get" asp-controller="Flights" asp-action="Index" class="card p-3 mb-4">
+        <h5>Поиск рейсов</h5>
+
+        <div class="row">
+            <div class="col-md-4 mb-2">
+                <label class="form-label">Город отправления</label>
+                <input type="text" name="departure"
+                       value="@ViewBag.Departure"
+                       class="form-control"
+                       placeholder="Например, Сочи" />
+            </div>
+
+            <div class="col-md-4 mb-2">
+                <label class="form-label">Город прибытия</label>
+                <input type="text" name="arrival"
+                       value="@ViewBag.Arrival"
+                       class="form-control"
+                       placeholder="Например, Москва" />
+            </div>
+
+            <div class="col-md-4 mb-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">
+                    Найти
+                </button>
+
+                <a asp-controller="Flights" asp-action="Index"
+                   class="btn btn-secondary">
+                    Сбросить
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <div class="mb-3">
+        <strong>Сортировка:</strong>
+
+        <a href="@Url.Action("Index", new { departure = ViewBag.Departure, arrival = ViewBag.Arrival, sortOrder = "price" })"
+           class="btn btn-outline-primary btn-sm">
+            Сначала дешёвые
+        </a>
+
+        <a href="@Url.Action("Index", new { departure = ViewBag.Departure, arrival = ViewBag.Arrival, sortOrder = "price_desc" })"
+           class="btn btn-outline-primary btn-sm">
+            Сначала дорогие
+        </a>
+
+        <a href="@Url.Action("Index", new { departure = ViewBag.Departure, arrival = ViewBag.Arrival, sortOrder = "date" })"
+           class="btn btn-outline-primary btn-sm">
+            По дате
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-warning">
+            Рейсы не найдены.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var flight in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                Рейс @flight.FlightNumber
+                            </h5>
+
+                            <p>
+                                <strong>Откуда:</strong>
+                                @flight.DepartureAirport.City
+                            </p>
+
+                            <p>
+                                <strong>Куда:</strong>
+                                @flight.ArrivalAirport.City
+                            </p>
+
+                            <p>
+                                <strong>Вылет:</strong>
+                                @flight.DepartureTime.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+
+                            <p>
+                                <strong>Прилёт:</strong>
+                                @flight.ArrivalTime.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+
+                            <p>
+                                <strong>Самолёт:</strong>
+                                @flight.Aircraft.Model
+                            </p>
+
+                            <p>
+                                <strong>Свободные места:</strong>
+                                @flight.AvailableSeats
+                            </p>
+
+                            <h5 class="text-primary">
+                                @flight.Price.ToString("N0") ₽
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
