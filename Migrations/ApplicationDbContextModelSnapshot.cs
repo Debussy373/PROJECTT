@@ -37,6 +37,29 @@ namespace PROJECTT.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Aircraft");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Model = "Airbus A320",
+                            RegistrationNumber = "RA-32001",
+                            SeatCapacity = 180
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Model = "Boeing 737",
+                            RegistrationNumber = "RA-73701",
+                            SeatCapacity = 189
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Model = "Sukhoi Superjet 100",
+                            RegistrationNumber = "RA-89001",
+                            SeatCapacity = 100
+                        });
                 });
 
             modelBuilder.Entity("PROJECTT.Models.Airport", b =>
@@ -60,6 +83,36 @@ namespace PROJECTT.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Airports");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            City = "Сочи",
+                            Country = "Россия",
+                            Name = "Аэропорт Сочи"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            City = "Москва",
+                            Country = "Россия",
+                            Name = "Шереметьево"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            City = "Санкт-Петербург",
+                            Country = "Россия",
+                            Name = "Пулково"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            City = "Казань",
+                            Country = "Россия",
+                            Name = "Казань"
+                        });
                 });
 
             modelBuilder.Entity("PROJECTT.Models.Booking", b =>
@@ -180,6 +233,80 @@ namespace PROJECTT.Migrations
                     b.HasIndex("DepartureAirportId");
 
                     b.ToTable("Flights");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AircraftId = 1,
+                            ArrivalAirportId = 2,
+                            ArrivalTime = new DateTime(2027, 1, 10, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            AvailableSeats = 180,
+                            DepartureAirportId = 1,
+                            DepartureTime = new DateTime(2027, 1, 10, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            FlightNumber = "SW101",
+                            Price = 7500m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AircraftId = 2,
+                            ArrivalAirportId = 1,
+                            ArrivalTime = new DateTime(2027, 1, 10, 14, 30, 0, 0, DateTimeKind.Unspecified),
+                            AvailableSeats = 189,
+                            DepartureAirportId = 2,
+                            DepartureTime = new DateTime(2027, 1, 10, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            FlightNumber = "SW102",
+                            Price = 8200m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AircraftId = 3,
+                            ArrivalAirportId = 3,
+                            ArrivalTime = new DateTime(2027, 1, 11, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            AvailableSeats = 100,
+                            DepartureAirportId = 1,
+                            DepartureTime = new DateTime(2027, 1, 11, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            FlightNumber = "SW103",
+                            Price = 6800m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AircraftId = 1,
+                            ArrivalAirportId = 1,
+                            ArrivalTime = new DateTime(2027, 1, 11, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            AvailableSeats = 180,
+                            DepartureAirportId = 3,
+                            DepartureTime = new DateTime(2027, 1, 11, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            FlightNumber = "SW104",
+                            Price = 7100m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AircraftId = 2,
+                            ArrivalAirportId = 4,
+                            ArrivalTime = new DateTime(2027, 1, 12, 13, 0, 0, 0, DateTimeKind.Unspecified),
+                            AvailableSeats = 189,
+                            DepartureAirportId = 2,
+                            DepartureTime = new DateTime(2027, 1, 12, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            FlightNumber = "SW105",
+                            Price = 5200m
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AircraftId = 3,
+                            ArrivalAirportId = 2,
+                            ArrivalTime = new DateTime(2027, 1, 12, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            AvailableSeats = 100,
+                            DepartureAirportId = 4,
+                            DepartureTime = new DateTime(2027, 1, 12, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            FlightNumber = "SW106",
+                            Price = 5500m
+                        });
                 });
 
             modelBuilder.Entity("PROJECTT.Models.Role", b =>
@@ -195,6 +322,23 @@ namespace PROJECTT.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Roles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Manager"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "User"
+                        });
                 });
 
             modelBuilder.Entity("PROJECTT.Models.User", b =>
