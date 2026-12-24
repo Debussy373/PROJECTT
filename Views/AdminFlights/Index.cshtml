@@ -1,0 +1,68 @@
+```cshtml
+@model IEnumerable<PROJECTT.Models.Flight>
+@{
+    ViewData["Title"] = "Управление рейсами";
+}
+
+<div class="container mt-4">
+    <h2>Управление рейсами</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        Добавить рейс
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Номер</th>
+                <th>Откуда</th>
+                <th>Куда</th>
+                <th>Вылет</th>
+                <th>Цена</th>
+                <th>Свободные места</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var flight in Model)
+        {
+            <tr>
+                <td>@flight.FlightNumber</td>
+                <td>@flight.DepartureAirport.City</td>
+                <td>@flight.ArrivalAirport.City</td>
+                <td>@flight.DepartureTime.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@flight.Price ₽</td>
+                <td>@flight.AvailableSeats</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@flight.Id"
+                       class="btn btn-warning btn-sm">
+                        Редактировать
+                    </a>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@flight.Id"
+                          method="post"
+                          style="display:inline"
+                          onsubmit="return confirm('Удалить этот рейс?');">
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Удалить
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+```

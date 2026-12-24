@@ -1,0 +1,79 @@
+```cshtml
+@model IEnumerable<PROJECTT.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Корзина";
+    var total = Model.Sum(item => item.Flight.Price * item.Quantity);
+}
+
+<div class="container mt-4">
+    <h2>Корзина</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Корзина пока пуста.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Рейс</th>
+                    <th>Маршрут</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Flight.FlightNumber</td>
+                        <td>
+                            @item.Flight.DepartureAirport.City —
+                            @item.Flight.ArrivalAirport.City
+                        </td>
+                        <td>@item.Flight.Price ₽</td>
+                        <td>@item.Quantity</td>
+                        <td>@(item.Flight.Price * item.Quantity) ₽</td>
+                        <td>
+                            <form asp-action="Remove" method="post">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Удалить
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <h4>Итого: @total ₽</h4>
+
+        <form asp-action="Checkout" method="post">
+            <button type="submit" class="btn btn-success">
+                Оформить заказ
+            </button>
+        </form>
+    }
+
+    <a asp-controller="Flights" asp-action="Index" class="btn btn-secondary mt-3">
+        Вернуться к рейсам
+    </a>
+</div>
+```

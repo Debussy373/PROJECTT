@@ -1,0 +1,79 @@
+```cshtml
+@model IEnumerable<PROJECTT.Models.Booking>
+
+@{
+    ViewData["Title"] = "Управление заказами";
+}
+
+<div class="container mt-4">
+    <h2>Управление заказами</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Заказов пока нет.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>№ заказа</th>
+                    <th>Пользователь</th>
+                    <th>Дата</th>
+                    <th>Билеты</th>
+                    <th>Сумма</th>
+                    <th>Статус</th>
+                    <th>Изменить статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.User.FullName</td>
+                        <td>@order.BookingDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            @foreach (var ticket in order.Tickets)
+                            {
+                                <div>
+                                    @ticket.Flight.FlightNumber:
+                                    @ticket.Flight.DepartureAirport.City —
+                                    @ticket.Flight.ArrivalAirport.City
+                                </div>
+                            }
+                        </td>
+                        <td>@order.TotalPrice ₽</td>
+                        <td>@order.Status</td>
+                        <td>
+                            <form asp-action="ChangeStatus" method="post">
+                                <input type="hidden" name="id" value="@order.Id" />
+
+                                <select name="status" class="form-select mb-2">
+                                    <option value="Новый">Новый</option>
+                                    <option value="В обработке">В обработке</option>
+                                    <option value="Подтверждён">Подтверждён</option>
+                                    <option value="Отменён">Отменён</option>
+                                </select>
+
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    Сохранить
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+```

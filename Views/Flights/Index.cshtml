@@ -111,6 +111,26 @@
                             <h5 class="text-primary">
                                 @flight.Price.ToString("N0") ₽
                             </h5>
+
+                            @if (User.Identity != null && User.Identity.IsAuthenticated)
+                            {
+                                <form asp-controller="Cart" asp-action="Add" method="post">
+                                    <input type="hidden" name="flightId" value="@flight.Id" />
+                                    <button type="submit" class="btn btn-success">
+                                        Добавить в корзину
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a asp-controller="Account" asp-action="Login"
+                                class="btn btn-outline-primary">
+                                    Войти для покупки
+                                </a>
+                            }
+
+
+
                         </div>
                     </div>
                 </div>

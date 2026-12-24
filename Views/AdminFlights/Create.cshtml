@@ -1,0 +1,73 @@
+@model PROJECTT.ViewModels.CreateFlightViewModel
+
+@{
+    ViewData["Title"] = "Добавить рейс";
+}
+
+<div class="container mt-4" style="max-width: 650px;">
+    <h2>Добавление рейса</h2>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="FlightNumber" class="form-label">Номер рейса</label>
+            <input asp-for="FlightNumber" class="form-control" />
+            <span asp-validation-for="FlightNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DepartureAirportId" class="form-label">Аэропорт отправления</label>
+            <select asp-for="DepartureAirportId"
+                    asp-items="ViewBag.DepartureAirports" class="form-select">
+                <option value="0">Выберите аэропорт</option>
+            </select>
+            <span asp-validation-for="DepartureAirportId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ArrivalAirportId" class="form-label">Аэропорт прибытия</label>
+            <select asp-for="ArrivalAirportId"
+                    asp-items="ViewBag.ArrivalAirports" class="form-select">
+                <option value="0">Выберите аэропорт</option>
+            </select>
+            <span asp-validation-for="ArrivalAirportId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AircraftId" class="form-label">Самолёт</label>
+            <select asp-for="AircraftId"
+                    asp-items="ViewBag.Aircraft" class="form-select">
+                <option value="0">Выберите самолёт</option>
+            </select>
+            <span asp-validation-for="AircraftId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DepartureTime" class="form-label">Время вылета</label>
+            <input asp-for="DepartureTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="DepartureTime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ArrivalTime" class="form-label">Время прилёта</label>
+            <input asp-for="ArrivalTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="ArrivalTime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label">Цена билета (₽)</label>
+            <input asp-for="Price" type="number" step="0.01" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AvailableSeats" class="form-label">Свободные места</label>
+            <input asp-for="AvailableSeats" type="number" class="form-control" />
+            <span asp-validation-for="AvailableSeats" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Добавить рейс</button>
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+    </form>
+</div>

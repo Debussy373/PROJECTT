@@ -1,0 +1,58 @@
+```cshtml
+@model PROJECTT.ViewModels.CreateFlightViewModel
+@{
+    ViewData["Title"] = "Редактирование рейса";
+}
+
+<div class="container mt-4" style="max-width: 650px;">
+    <h2>Редактирование рейса</h2>
+
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="FlightNumber" class="form-label">Номер рейса</label>
+            <input asp-for="FlightNumber" class="form-control" />
+            <span asp-validation-for="FlightNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DepartureAirportId" class="form-label">Откуда</label>
+            <select asp-for="DepartureAirportId" asp-items="ViewBag.DepartureAirports" class="form-select"></select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ArrivalAirportId" class="form-label">Куда</label>
+            <select asp-for="ArrivalAirportId" asp-items="ViewBag.ArrivalAirports" class="form-select"></select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AircraftId" class="form-label">Самолёт</label>
+            <select asp-for="AircraftId" asp-items="ViewBag.Aircraft" class="form-select"></select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DepartureTime" class="form-label">Время вылета</label>
+            <input asp-for="DepartureTime" type="datetime-local" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ArrivalTime" class="form-label">Время прилёта</label>
+            <input asp-for="ArrivalTime" type="datetime-local" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label">Цена</label>
+            <input asp-for="Price" type="number" step="0.01" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AvailableSeats" class="form-label">Свободные места</label>
+            <input asp-for="AvailableSeats" type="number" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+    </form>
+</div>
+```
