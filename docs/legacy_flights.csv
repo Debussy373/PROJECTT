@@ -1,0 +1,4 @@
+FlightNumber,DepartureAirport,DepartureCity,DepartureCountry,ArrivalAirport,ArrivalCity,ArrivalCountry,AircraftModel,RegistrationNumber,SeatCapacity,DepartureTime,ArrivalTime,Price,AvailableSeats
+LEG001,Аэропорт Сочи,Сочи,Россия,Толмачёво,Новосибирск,Россия,Airbus A321,RA-32199,200,2027-01-13 08:00,2027-01-13 12:00,8500,200
+LEG002,Аэропорт Сочи,Сочи,Россия,Казань,Казань,Россия,Airbus A321,RA-32199,200,2027-01-14 09:00,2027-01-14 11:00,6200,200
+LEG003,Казань,Казань,Россия,Толмачёво,Новосибирск,Россия,Airbus A321,RA-32199,200,2027-01-15 10:00,2027-01-15 13:00,7300,200
